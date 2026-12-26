@@ -73,17 +73,17 @@ export function TopNav({
             isHome
               ? lightOverlay
                 ? cn(
-                    "h-[56px] rounded-[18px] border pl-4 pr-2 text-[#111012] sm:pl-5 sm:pr-2.5",
-                    heroSection
-                      ? "border-[#111012]/12 bg-[#f0f1f2]/70 shadow-[0_12px_36px_rgba(0,0,0,0.12)] backdrop-blur-xl"
-                      : "border-transparent bg-transparent shadow-none backdrop-blur-none"
-                  )
+                  "h-[56px] rounded-[18px] border pl-4 pr-2 text-[#111012] sm:pl-5 sm:pr-2.5",
+                  heroSection
+                    ? "border-[#111012]/12 bg-[#f0f1f2]/70 shadow-[0_12px_36px_rgba(0,0,0,0.12)] backdrop-blur-xl"
+                    : "border-transparent bg-transparent shadow-none backdrop-blur-none"
+                )
                 : cn(
-                    "h-[56px] rounded-[18px] border pl-4 pr-2 text-[#ffffff] sm:pl-5 sm:pr-2.5",
-                    heroSection
-                      ? "border-white/12 bg-[#1a1a1d]/48 shadow-[0_14px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl"
-                      : "border-transparent bg-transparent shadow-none backdrop-blur-none"
-                  )
+                  "h-[56px] rounded-[18px] border pl-4 pr-2 text-[#ffffff] sm:pl-5 sm:pr-2.5",
+                  heroSection
+                    ? "border-white/12 bg-[#1a1a1d]/48 shadow-[0_14px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl"
+                    : "border-transparent bg-transparent shadow-none backdrop-blur-none"
+                )
               : "h-full px-6 sm:px-8 lg:px-12"
           )}
         >
@@ -128,7 +128,7 @@ export function TopNav({
               )}
             >
               <Image
-                src="/images/dhritam-logo.png"
+                src="/dhritam_logo_white_transparent.png"
                 alt="Dhritam logo"
                 width={32}
                 height={32}
