@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Archivo X";
+  src: url("https://fonts.gstatic.com/s/archivo/v25/k3k6o8UDI-1M0wlSV9XAw6lQkqWY8Q8EsJaRE-NWIDdgffTTnTRZ9xdp.woff2")
+    format("woff2");
+  font-weight: 900;
+  font-stretch: 125%;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Sora";
+  src: url("https://fonts.gstatic.com/s/sora/v17/xMQ9uFFYT72X5wkB_18qmnndmSdSnh2BAfO5mnuyOo1lfiQwV6-x.woff2")
+    format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JB Mono";
+  src: url("https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2")
+    format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Silk";
+  src: url("https://fonts.gstatic.com/s/silkscreen/v6/m8JXjfVPf62XiF7kO-i9YLNlaw.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --primary: #111111;
+  --on-primary: #ffffff;
+  --canvas: #ffffff;
+  --soft-cloud: #f5f5f5;
+  --ink: #111111;
+  --charcoal: #39393b;
+  --ash: #4b4b4d;
+  --mute: #707072;
+  --stone: #9e9ea0;
+  --hairline: #cacacb;
+  --hairline-soft: #e5e5e5;
+  --sale: #d30005;
+  --sale-deep: #780700;
+  --success: #007d48;
+  --success-bright: #1eaa52;
+  --info: #1151ff;
+  --info-deep: #0034e3;
+  --accent-pink: #ed1aa0;
+  --accent-pink-soft: #ffb0dd;
+  --accent-purple-soft: #beaffd;
+  --accent-purple-pale: #d6d1ff;
+  --accent-teal: #0a7281;
+  --accent-pink-deep: #4c012d;
+
+  --background: var(--canvas);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Gotham", var(--font-gotham-fallback), var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-montserrat), "Gotham", "Helvetica Neue", Arial, sans-serif;
+  --font-campaign: var(--font-montserrat), "Gotham", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JB Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--canvas);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .route-fade-in,
+  .ecg-trace-draw,
+  .live-status-pulse::after {
+    animation: none !important;
+  }
+}
+
+@keyframes dhritam-route-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.route-fade-in {
+  animation: dhritam-route-fade 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dhritam-ecg-draw {
+  from {
+    stroke-dashoffset: 560;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ecg-trace-draw {
+  stroke-dasharray: 560;
+  stroke-dashoffset: 0;
+  animation: dhritam-ecg-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dhritam-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.live-status-pulse {
+  position: relative;
+}
+
+.live-status-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  animation: dhritam-pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Montserrat display/headings + Gotham body typography scale */
+.type-display-campaign {
+  font-family: var(--font-campaign);
+  font-size: clamp(2.75rem, 6.2vw, 5.5rem); /* 44px mobile -> 88px desktop */
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.type-heading-xl {
+  font-family: var(--font-display);
+  font-size: 2rem; /* 32px */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.type-heading-lg {
+  font-family: var(--font-display);
+  font-size: 1.5rem; /* 24px */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.type-heading-md {
+  font-family: var(--font-display);
+  font-size: 1rem; /* 16px */
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+.type-body-md {
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px */
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.type-body-strong {
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px */
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.type-link-md {
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px */
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.type-caption-md {
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.type-caption-sm {
+  font-family: var(--font-sans);
+  font-size: 0.75rem; /* 12px */
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.type-utility-xs {
+  font-family: var(--font-sans);
+  font-size: 0.5625rem; /* 9px */
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+/* Inset 1px bottom hairline per DESIGN-nike.md Level 2 Elevation */
+.inset-hairline-bottom {
+  box-shadow: inset 0 -1px 0 var(--hairline-soft);
+}

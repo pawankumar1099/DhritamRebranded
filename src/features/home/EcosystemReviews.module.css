@@ -1,0 +1,69 @@
+.marqueeViewport {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000000 12%,
+    #000000 88%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000000 12%,
+    #000000 88%,
+    transparent 100%
+  );
+}
+
+.marqueeTrack {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  animation: reviewsScrollUp 28s linear infinite;
+}
+
+.marqueeTrackPaused {
+  animation-play-state: paused;
+}
+
+.marqueeViewport:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.progressArc {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  animation: ringProgress 6s linear infinite;
+}
+
+.progressArcPaused {
+  animation-play-state: paused;
+}
+
+@keyframes reviewsScrollUp {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes ringProgress {
+  0% {
+    stroke-dashoffset: 113.1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation: none;
+  }
+  .progressArc {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

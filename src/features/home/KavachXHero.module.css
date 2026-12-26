@@ -1,0 +1,514 @@
+.stage {
+  --bg: #111111;
+  --mid: #a1a1aa;
+  --ink: #ffffff;
+  --accent: #facc15;
+  --panel: #18181b;
+  --panel-ink: #f4f4f5;
+  --s: 1;
+  --fx: 0px;
+  --fy: 0px;
+  --k: 1;
+  --colw: 300px;
+  --clx: 0px;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Sora", var(--font-sans), sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+
+.bgVideo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.bgScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle at 50% 45%,
+      rgba(17, 17, 17, 0.1) 0%,
+      rgba(17, 17, 17, 0.45) 75%,
+      rgba(17, 17, 17, 0.72) 100%);
+  pointer-events: none;
+}
+
+/* Fixed 1440x900 design frame scaled responsively */
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 1440px;
+  height: 900px;
+  transform-origin: 0 0;
+  transform: translate(var(--fx), var(--fy)) scale(var(--s));
+  pointer-events: none;
+}
+
+/* Electric blue angled chevrons behind wordmark */
+.chevWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+  will-change: translate;
+}
+
+.stage[data-tier="S"] .chevWrap,
+.stage[data-tier="P"] .chevWrap {
+  clip-path: inset(0 -2000px -2000px -2000px);
+}
+
+.chevL {
+  position: absolute;
+  inset: 0;
+  width: 1440px;
+  height: 900px;
+  overflow: visible;
+  fill: var(--accent);
+  opacity: 0.92;
+  transform: translateX(var(--clx));
+}
+
+.chevLAnim {
+  opacity: 0;
+  transform: translateX(calc(var(--clx) - 420px));
+}
+
+.stage[data-ready="true"] .chevLAnim {
+  animation: chevLIn 520ms cubic-bezier(0.2, 0.8, 0.2, 1) 180ms forwards;
+}
+
+/* Giant white Archivo Expanded 900 wordmark behind the model */
+.wm {
+  position: absolute;
+  z-index: 2;
+  color: var(--ink);
+  font-family: "Archivo X", var(--font-display), sans-serif;
+  font-variation-settings: "wdth" 125;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.018em;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: translate;
+}
+
+.band {
+  display: block;
+  opacity: 0;
+}
+
+.stage[data-band="true"] .band {
+  animation: wordmarkIn 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.byDhritam {
+  display: flex;
+  align-items: baseline;
+  gap: 0.42em;
+  margin-top: 0.12em;
+  padding-left: 0.04em;
+  font-size: 0.145em;
+  line-height: 1;
+  opacity: 0;
+}
+
+.stage[data-band="true"] .byDhritam {
+  animation: wordmarkIn 760ms cubic-bezier(0.16, 1, 0.3, 1) 200ms forwards;
+}
+
+.byPrefix {
+  font-family: "Sora", var(--font-sans), sans-serif;
+  font-weight: 400;
+  font-size: 0.88em;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.byBrand {
+  font-family: var(--font-display), sans-serif;
+  font-variation-settings: "wdth" 120;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  /* color: var(--accent); */
+}
+
+/* Hero model layer — dynamically sized to fit head-to-lower-torso inside visible viewport */
+.model {
+  position: absolute;
+  left: var(--ml, 90px);
+  top: var(--mt, 60px);
+  width: var(--mw, 1260px);
+  height: var(--mh, 790px);
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.stage[data-ready="true"] .model {
+  animation: modelReveal 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms forwards;
+}
+
+.modelImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* Top translucent pill tag below floating navbar and above DHRITAM */
+.heroTag {
+  position: fixed;
+  z-index: 25;
+  top: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 5px 15px 5px 5px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.stage[data-ready="true"] .heroTag {
+  animation: heroTagSettle 760ms cubic-bezier(0.16, 0.84, 0.24, 1) 420ms forwards;
+}
+
+.heroTagIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: #111111;
+}
+
+.heroTagText {
+  color: rgba(255, 255, 255, 0.92);
+  font-family: "JB Mono", var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stage[data-tier="S"] .heroTag {
+  display: none;
+}
+
+/* Bottom-left sculpted editorial copy card (viewport HUD) */
+.card {
+  position: fixed;
+  z-index: 25;
+  left: max(16px, calc(42px * var(--k)));
+  right: auto;
+  bottom: max(16px, calc(56px * var(--k)));
+  width: min(calc(100vw - 32px), max(260px, calc(470px * var(--k))));
+  padding:
+    max(16px, calc(28px * var(--k))) max(18px, calc(30px * var(--k))) max(18px, calc(32px * var(--k))) max(18px, calc(30px * var(--k)));
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(24, 24, 27, 0.74) 46%,
+      rgba(17, 17, 17, 0.86) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 2px solid var(--accent);
+  border-radius: 4px 32px 4px 24px;
+  pointer-events: auto;
+  will-change: translate;
+  opacity: 0;
+}
+
+.stage[data-ready="true"] .card {
+  animation: hudCardSettle 900ms cubic-bezier(0.16, 0.84, 0.24, 1) 620ms forwards;
+}
+
+.cardEyebrow {
+  margin: 0 0 max(8px, calc(10px * var(--k))) 0;
+  color: var(--mid);
+  font-family: "JB Mono", var(--font-mono), monospace;
+  font-size: max(11px, calc(10.5px * var(--k)));
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cardHeadline {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Sora", var(--font-display), sans-serif;
+  font-size: max(15px, calc(22px * var(--k)));
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+}
+
+.cardBadge {
+  position: absolute;
+  top: max(18px, calc(26px * var(--k)));
+  right: max(20px, calc(28px * var(--k)));
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+/* Bottom-right half-visible CircularText professions ring */
+.circularDock {
+  position: fixed;
+  z-index: 24;
+  right: max(84px, calc(96px * var(--k)));
+  bottom: -140px;
+  pointer-events: auto;
+  opacity: 0;
+}
+
+.stage[data-ready="true"] .circularDock {
+  animation: hudCardSettle 900ms cubic-bezier(0.16, 0.84, 0.24, 1) 700ms forwards;
+}
+
+.circularCenter {
+  display: inline-block;
+  transform: translateY(-54px);
+  font-family: "JB Mono", var(--font-mono), monospace;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .circularDock {
+    display: none;
+  }
+}
+
+/* Centered animated mouse-wheel scroll indicator */
+.scrollCue {
+  position: fixed;
+  z-index: 26;
+  left: 0;
+  right: 0;
+  bottom: max(20px, calc(28px * var(--k)));
+  margin-inline: auto;
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  opacity: 0;
+  transition: color 180ms ease;
+}
+
+.scrollCue:hover,
+.scrollCue:focus-visible {
+  color: #ffffff;
+  outline: none;
+}
+
+.scrollCue:focus-visible .scrollMouse {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.stage[data-ready="true"] .scrollCue {
+  animation: hudCardSettle 900ms cubic-bezier(0.16, 0.84, 0.24, 1) 680ms forwards;
+}
+
+.scrollMouse {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 24px;
+  height: 38px;
+  padding-top: 7px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 9999px;
+  background: rgba(17, 17, 17, 0.25);
+  backdrop-filter: blur(4px);
+}
+
+.scrollWheel {
+  width: 3px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #ffffff;
+  animation: mouseWheelDrop 1.7s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.scrollText {
+  font-family: "Sora", var(--font-sans), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+}
+
+/* Tier S (short landscape) & Tier P (portrait) HUD placement */
+.stage[data-tier="S"] .card {
+  right: auto;
+  bottom: auto;
+  left: 16px;
+  top: 76px;
+  width: var(--colw);
+  padding: 14px 16px;
+}
+
+.stage[data-tier="S"] .cardHeadline {
+  font-size: 16px;
+}
+
+.stage[data-tier="P"] .card {
+  right: auto;
+  bottom: auto;
+  left: 16px;
+  top: 74px;
+  width: calc(100vw - 32px);
+  padding: 16px 18px 18px;
+}
+
+@keyframes chevLIn {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--clx) - 420px));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(var(--clx));
+  }
+}
+
+@keyframes modelReveal {
+  from {
+    opacity: 0;
+    filter: brightness(1.4) contrast(0.8);
+  }
+
+  to {
+    opacity: 1;
+    filter: brightness(1) contrast(1);
+  }
+}
+
+@keyframes wordmarkIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroTagSettle {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes hudCardSettle {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mouseWheelDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  75% {
+    opacity: 1;
+    transform: translateY(10px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .band,
+  .byDhritam,
+  .chevLAnim,
+  .model,
+  .heroTag,
+  .card,
+  .circularDock,
+  .scrollCue,
+  .scrollWheel {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .chevLAnim {
+    transform: translateX(var(--clx)) !important;
+  }
+}
